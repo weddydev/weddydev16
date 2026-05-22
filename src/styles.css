@@ -1,0 +1,254 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Cinematic Royal Wedding Design System
+ * Palette mixes the requested "royal Indian wedding" warmth (maroon, gold, marigold)
+ * with the cinematic cosmic-violet palette specified at the bottom of the brief.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-maroon: var(--maroon);
+  --color-crimson: var(--crimson);
+  --color-rose: var(--rose);
+  --color-marigold: var(--marigold);
+  --color-violet-glow: var(--violet-glow);
+  --color-cyan-glow: var(--cyan-glow);
+  --color-pink-glow: var(--pink-glow);
+  --color-indigo-deep: var(--indigo-deep);
+
+  --font-display: "Cinzel Decorative", "Cormorant Garamond", serif;
+  --font-script: "Tangerine", "Great Vibes", cursive;
+  --font-body: "Cormorant Garamond", "Inter", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Cosmic indigo / midnight base */
+  --background: oklch(0.13 0.05 280);
+  --foreground: oklch(0.97 0.02 80);
+
+  --card: oklch(0.18 0.06 285);
+  --card-foreground: oklch(0.97 0.02 80);
+  --popover: oklch(0.16 0.06 285);
+  --popover-foreground: oklch(0.97 0.02 80);
+
+  /* Antique gold as primary */
+  --primary: oklch(0.82 0.14 85);
+  --primary-foreground: oklch(0.18 0.06 285);
+
+  --secondary: oklch(0.32 0.12 20);
+  --secondary-foreground: oklch(0.97 0.02 80);
+
+  --muted: oklch(0.22 0.05 285);
+  --muted-foreground: oklch(0.78 0.04 85);
+
+  --accent: oklch(0.65 0.22 25);
+  --accent-foreground: oklch(0.97 0.02 80);
+
+  --destructive: oklch(0.58 0.24 27);
+  --destructive-foreground: oklch(0.97 0.02 80);
+
+  --border: oklch(0.82 0.14 85 / 0.25);
+  --input: oklch(0.82 0.14 85 / 0.2);
+  --ring: oklch(0.82 0.14 85 / 0.6);
+
+  /* Named brand tokens */
+  --gold: oklch(0.82 0.14 85);
+  --gold-soft: oklch(0.9 0.1 88);
+  --maroon: oklch(0.32 0.12 20);
+  --crimson: oklch(0.45 0.2 25);
+  --rose: oklch(0.7 0.16 12);
+  --marigold: oklch(0.78 0.18 60);
+  --violet-glow: oklch(0.62 0.24 295);
+  --pink-glow: oklch(0.72 0.25 350);
+  --cyan-glow: oklch(0.82 0.13 200);
+  --indigo-deep: oklch(0.13 0.05 280);
+
+  /* Reusable gradients */
+  --gradient-royal: linear-gradient(135deg, #1a103d 0%, #320a2e 45%, #4a0e1f 100%);
+  --gradient-gold: linear-gradient(135deg, #ffd166 0%, #f0a830 50%, #b8860b 100%);
+  --gradient-aurora: radial-gradient(
+      ellipse at top,
+      rgba(168, 85, 247, 0.35),
+      transparent 60%
+    ),
+    radial-gradient(ellipse at bottom right, rgba(255, 79, 216, 0.25), transparent 60%),
+    radial-gradient(ellipse at bottom left, rgba(255, 138, 61, 0.2), transparent 60%);
+  --gradient-temple: linear-gradient(180deg, #090b1a 0%, #1a103d 50%, #4a0e1f 100%);
+
+  --shadow-gold: 0 10px 40px -10px rgba(255, 209, 102, 0.45),
+    0 0 60px -20px rgba(255, 209, 102, 0.35);
+  --shadow-royal: 0 25px 60px -20px rgba(74, 14, 31, 0.7),
+    0 0 80px -30px rgba(168, 85, 247, 0.4);
+  --shadow-glow: 0 0 30px rgba(255, 209, 102, 0.5);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image: var(--gradient-aurora);
+    background-attachment: fixed;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  @media (hover: none) {
+    body { cursor: auto; }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--indigo-deep);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #090b1a; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ffd166, #b8860b);
+    border-radius: 8px;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-script { font-family: var(--font-script); }
+  .font-body { font-family: var(--font-body); }
+
+  .bg-royal { background: var(--gradient-royal); }
+  .bg-gold-grad { background: var(--gradient-gold); }
+  .bg-aurora { background: var(--gradient-aurora); }
+  .bg-temple { background: var(--gradient-temple); }
+
+  .text-gold-grad {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: rgba(26, 16, 61, 0.35);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 209, 102, 0.25);
+  }
+
+  .glass-strong {
+    background: rgba(9, 11, 26, 0.55);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 209, 102, 0.35);
+  }
+
+  .gold-border {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      var(--gradient-gold) border-box;
+  }
+
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-royal { box-shadow: var(--shadow-royal); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+
+  .text-shadow-gold {
+    text-shadow: 0 0 24px rgba(255, 209, 102, 0.55),
+      0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .mandala-bg {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255, 209, 102, 0.08) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255, 79, 216, 0.08) 0, transparent 40%);
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 209, 102, 0.4),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes float-up {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+  }
+  .animate-float-up { animation: float-up linear infinite; }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; filter: brightness(1); }
+    50% { opacity: 0.85; filter: brightness(1.2); }
+  }
+  .animate-flicker { animation: flicker 2.5s ease-in-out infinite; }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 209, 102, 0.4); }
+    50% { box-shadow: 0 0 60px rgba(255, 209, 102, 0.8); }
+  }
+  .animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .animate-spin-slow { animation: spin-slow 30s linear infinite; }
+
+  .no-cursor { cursor: none; }
+  .show-cursor { cursor: auto; }
+}
